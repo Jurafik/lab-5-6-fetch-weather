@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Лабораторна робота №5–6 — Завдання 2</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 24px;
+    }
+    input {
+      padding: 8px 12px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #weather-result {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #f4f8fb;
+      max-width: 400px;
+    }
+    .nav {
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Завдання 2: Погода за допомогою OpenWeatherMap API</h2>
+
+  <input type="text" id="city-input" value="London" placeholder="Введіть місто (напр. London)">
+  <button id="get-weather-btn">Отримати погоду</button>
+
+  <div id="weather-result">Натисніть кнопку «Отримати погоду».</div>
+
+  <div class="nav">
+    <a href="index.html">&larr; Повернутися до Завдання 1</a>
+  </div>
+
+  <script>
+    const API_KEY = 'bd5e378503939ddaee76f12ad7a97608';
+    const btn = document.getElementById('get-weather-btn');
+    const cityInput = document.getElementById('city-input');
+    const resultDiv = document.getElementById('weather-result');
+
+    btn.addEventListener('click', async () => {
+      const city = cityInput.value.trim() || 'London';
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric&lang=uk`;
+
+      resultDiv.textContent = 'Отримання даних про погоду...';
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`Помилка запиту (${response.status}). Перевірте назву міста або API-ключ.`);
+        }
+
+        const data = await response.json();
+
+        const temperature = data.main.temp;
+        const humidity = data.main.humidity;
+        const windSpeed = data.wind.speed;
+        const cityName = data.name;
+
+        resultDiv.innerHTML = `
+          <h3>Погода: ${cityName}</h3>
+          <p><strong>Температура:</strong> ${temperature} °C</p>
+          <p><strong>Вологість:</strong> ${humidity}%</p>
+          <p><strong>Швидкість вітру:</strong> ${windSpeed} м/с</p>
+        `;
+      } catch (error) {
+        resultDiv.textContent = `Помилка: ${error.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

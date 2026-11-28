@@ -1,0 +1,11 @@
+{
+  "languages": [
+    "JavaScript",
+    "Python",
+    "C++",
+    "C#",
+    "Java",
+    "TypeScript",
+    "PHP"
+  ]
+}
